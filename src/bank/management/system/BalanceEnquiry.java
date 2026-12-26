@@ -14,13 +14,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
-/**
- * Balance enquiry screen.
- *
- * The balance is calculated from the transaction history stored in the
- * {@code bank} table: every "Deposited" entry adds to the balance and every
- * "Debited" entry subtracts from it.
- */
 public class BalanceEnquiry extends JFrame implements ActionListener {
 
     private final JButton back;

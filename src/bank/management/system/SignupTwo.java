@@ -137,10 +137,6 @@ public class SignupTwo extends JFrame implements ActionListener {
 		marritalgroup.add(sno);
 	
 		
-//		citizenTextField = new JTextField();
-//		citizenTextField.setBounds(300, 550, 400, 30);
-//		citizenTextField.setFont(new Font("Railway", Font.BOLD, 15));
-//		add(citizenTextField);
 
 		next = new JButton("Next");
 		next.setBackground(Color.black);

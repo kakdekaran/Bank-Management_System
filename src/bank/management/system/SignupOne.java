@@ -147,14 +147,6 @@ public class SignupOne extends JFrame implements ActionListener {
 		stateTextField.setFont(new Font("Railway", Font.BOLD, 15));
 		add(stateTextField);
 
-		/*
-		 * JLabel pincode = new JLabel("Pincode: "); pincode.setFont(new Font("Railway",
-		 * Font.BOLD, 20)); pincode.setBounds(100, 600, 160, 30); add(pincode);
-		 * 
-		 * JTextField pinTextField = new JTextField(); pinTextField.setBounds(300, 600,
-		 * 400, 30); pinTextField.setFont(new Font("Railway", Font.BOLD, 15));
-		 * add(pinTextField);
-		 */
 
 		next = new JButton("Next");
 		next.setBackground(Color.black);
