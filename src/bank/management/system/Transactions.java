@@ -52,7 +52,7 @@ public class Transactions extends JFrame implements ActionListener {
         pinChange.addActionListener(this);
         Image.add(pinChange);
 
-        balenceEnquiry = new JButton("Balence Enquiry");
+        balenceEnquiry = new JButton("Balance Enquiry");
         balenceEnquiry.setBounds(340, 485, 135, 30);
         balenceEnquiry.addActionListener(this);
         Image.add(balenceEnquiry);
@@ -79,6 +79,9 @@ public class Transactions extends JFrame implements ActionListener {
         } else if(ae.getSource() == withdrawl){
             setVisible(false);
             new withdrawl(pinnumber).setVisible(true);
+        } else if(ae.getSource() == balenceEnquiry){
+            setVisible(false);
+            new BalanceEnquiry(pinnumber).setVisible(true);
         }
     }
     public static void main(String[] args) {
