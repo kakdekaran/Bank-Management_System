@@ -12,17 +12,6 @@ number and PIN, and perform everyday banking transactions from a simple GUI.
 - Cash withdrawal
 - Transaction menu to navigate between banking operations
 
-## In Progress
-
-The following screens are being completed next:
-
-- [ ] Balance enquiry
-- [ ] Fast cash
-- [ ] Mini statement
-- [ ] PIN change
-- [ ] Amount validation and insufficient-balance checks
-- [ ] PreparedStatement-based queries for SQL injection safety
-
 ## Tech Stack
 
 | Layer    | Technology        |
@@ -52,7 +41,7 @@ src/
 
 1. Install JDK 8 or above and MySQL Server.
 2. Create a MySQL database and the required tables (`signup`, `signupTwo`,
-   `signupThree`, `login`, `bank`). A ready-to-use schema file is planned.
+   `signupThree`, `login`, `bank`). 
 3. Add the MySQL Connector/J jar to the project classpath.
 4. Update the database connection settings in `conn.java` for your local setup.
 5. Run `Login.java` to start the application.
