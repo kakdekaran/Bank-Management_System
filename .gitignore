@@ -4,3 +4,5 @@ bin/
 *.class
 *.log
 hs_err_pid*.log
+config.properties
+.env

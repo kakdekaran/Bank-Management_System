@@ -40,10 +40,14 @@ src/
 ## How to Run
 
 1. Install JDK 8 or above and MySQL Server.
-2. Create a MySQL database and the required tables (`signup`, `signupTwo`,
-   `signupThree`, `login`, `bank`). 
+2. Run `database/schema.sql` in MySQL to create the `bankmanagementsystem`
+   database and its tables (`signup`, `signuptwo`, `signupThree`, `login`,
+   `bank`).
 3. Add the MySQL Connector/J jar to the project classpath.
-4. Update the database connection settings in `conn.java` for your local setup.
+4. Copy `config.example.properties` to `config.properties` and fill in your
+   local MySQL username and password. `config.properties` is git-ignored, so
+   your credentials never reach GitHub. Alternatively, set the `DB_URL`,
+   `DB_USER` and `DB_PASSWORD` environment variables.
 5. Run `Login.java` to start the application.
 
 ## Author
