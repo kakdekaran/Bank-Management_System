@@ -10,6 +10,8 @@ number and PIN, and perform everyday banking transactions from a simple GUI.
 - Card number and PIN based login
 - Cash deposit
 - Cash withdrawal
+- Fast Cash withdrawal with fixed amounts and balance check
+- Balance enquiry
 - Transaction menu to navigate between banking operations
 
 ## Tech Stack
@@ -33,6 +35,8 @@ src/
 │   ├── Transactions.java   # Main transaction menu
 │   ├── Deposit.java        # Cash deposit screen
 │   ├── withdrawl.java      # Cash withdrawal screen
+│   ├── FastCash.java       # Fast Cash fixed-amount withdrawal screen
+│   ├── BalanceEnquiry.java # Balance enquiry screen
 │   └── conn.java           # Database connection helper
 └── icons/                  # Images used by the GUI
 ```

@@ -79,6 +79,9 @@ public class Transactions extends JFrame implements ActionListener {
         } else if(ae.getSource() == withdrawl){
             setVisible(false);
             new withdrawl(pinnumber).setVisible(true);
+        } else if(ae.getSource() == fastCash){
+            setVisible(false);
+            new FastCash(pinnumber).setVisible(true);
         } else if(ae.getSource() == balenceEnquiry){
             setVisible(false);
             new BalanceEnquiry(pinnumber).setVisible(true);
