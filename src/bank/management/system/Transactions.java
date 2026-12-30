@@ -14,7 +14,7 @@ public class Transactions extends JFrame implements ActionListener {
         this.pinnumber = pinnumber;
         setLayout(null);
 
-        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/atm.jpg"));
+        ImageIcon i1 = Icons.load("atm.jpg");
         Image i2 = i1.getImage().getScaledInstance(850, 900, Image.SCALE_DEFAULT);
         ImageIcon i3 = new ImageIcon(i2);
         JLabel Image = new JLabel(i3);

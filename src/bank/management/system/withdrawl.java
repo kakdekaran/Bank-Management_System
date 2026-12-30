@@ -19,7 +19,7 @@ public class withdrawl extends JFrame implements ActionListener{
         setLayout(null);
 
 
-        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/atm.jpg"));
+        ImageIcon i1 = Icons.load("atm.jpg");
         Image i2 = i1.getImage().getScaledInstance(900, 900, Image.SCALE_DEFAULT);
         ImageIcon i3 = new ImageIcon(i2);
         JLabel image = new JLabel(i3);

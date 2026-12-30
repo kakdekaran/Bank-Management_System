@@ -6,3 +6,5 @@ bin/
 hs_err_pid*.log
 config.properties
 .env
+lib/*.jar
+.vscode/

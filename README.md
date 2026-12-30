@@ -23,7 +23,7 @@ number and PIN, and perform everyday banking transactions from a simple GUI.
 | Language | Java              |
 | GUI      | Java Swing (AWT)  |
 | Database | MySQL (JDBC)      |
-| IDE      | Eclipse           |
+| IDE      | VS Code / Eclipse |
 
 ## Project Structure
 
@@ -41,22 +41,36 @@ src/
 │   ├── BalanceEnquiry.java # Balance enquiry screen
 │   ├── MiniStatement.java  # Mini statement screen
 │   ├── PinChange.java      # PIN change screen
+│   ├── Icons.java          # Loads GUI images from the classpath or src/icons
 │   └── conn.java           # Database connection helper
 └── icons/                  # Images used by the GUI
 ```
 
 ## How to Run
 
-1. Install JDK 8 or above and MySQL Server.
-2. Run `database/schema.sql` in MySQL to create the `bankmanagementsystem`
+1. Install **JDK 24** and MySQL Server. In VS Code or Eclipse, make sure the
+   project uses JDK 24 (the `.classpath` file already points to JavaSE-24).
+2. Create a `lib` folder in the project root and put these two JAR files in it
+   (they are not committed to GitHub; both are available on Maven Central):
+   - `mysql-connector-java-8.0.28.jar` (Maven coordinates
+     `mysql:mysql-connector-java:8.0.28`)
+   - `jcalendar-tz-1.3.3-4.jar` (Maven coordinates
+     `com.luuuis:jcalendar-tz:1.3.3-4`)
+
+   The `.classpath` file already references them with the relative paths
+   `lib/mysql-connector-java-8.0.28.jar` and `lib/jcalendar-tz-1.3.3-4.jar`,
+   so no machine-specific path needs to be edited.
+3. Run `database/schema.sql` in MySQL to create the `bankmanagementsystem`
    database and its tables (`signup`, `signuptwo`, `signupThree`, `login`,
    `bank`).
-3. Add the MySQL Connector/J jar to the project classpath.
-4. Copy `config.example.properties` to `config.properties` and fill in your
-   local MySQL username and password. `config.properties` is git-ignored, so
-   your credentials never reach GitHub. Alternatively, set the `DB_URL`,
-   `DB_USER` and `DB_PASSWORD` environment variables.
-5. Run `Login.java` to start the application.
+4. Copy `config.example.properties` to `config.properties` in the project root
+   and fill in your local MySQL username and password there.
+   `config.properties` is git-ignored, so your credentials never reach
+   GitHub. Alternatively, set the `DB_URL`, `DB_USER` and `DB_PASSWORD`
+   environment variables.
+5. Run `Login.java` (main class `bank.management.system.Login`) from the
+   project root to start the application. The GUI images in `src/icons` are
+   loaded automatically; no manual copying is needed.
 
 ## Author
 
