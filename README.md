@@ -13,6 +13,7 @@ number and PIN, and perform everyday banking transactions from a simple GUI.
 - Fast Cash withdrawal with fixed amounts and balance check
 - Balance enquiry
 - Mini statement showing the last five transactions
+- PIN change with validation, updating all account records consistently
 - Transaction menu to navigate between banking operations
 
 ## Tech Stack
@@ -39,6 +40,7 @@ src/
 │   ├── FastCash.java       # Fast Cash fixed-amount withdrawal screen
 │   ├── BalanceEnquiry.java # Balance enquiry screen
 │   ├── MiniStatement.java  # Mini statement screen
+│   ├── PinChange.java      # PIN change screen
 │   └── conn.java           # Database connection helper
 └── icons/                  # Images used by the GUI
 ```
