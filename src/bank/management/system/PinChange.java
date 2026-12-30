@@ -5,11 +5,13 @@ import java.awt.Font;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.PreparedStatement;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 
 public class PinChange extends JFrame implements ActionListener {
@@ -75,10 +77,59 @@ public class PinChange extends JFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent ae) {
-        if (ae.getSource() == back) {
+        if (ae.getSource() == change) {
+            changePin();
+        } else if (ae.getSource() == back) {
             setVisible(false);
             new Transactions(pinnumber).setVisible(true);
         }
+    }
+
+    private void changePin() {
+        String newPin = new String(newPinField.getPassword()).trim();
+        String confirmPin = new String(confirmPinField.getPassword()).trim();
+
+        if (!newPin.matches("\\d{4}")) {
+            JOptionPane.showMessageDialog(null, "PIN must be exactly 4 digits");
+            return;
+        }
+        if (!newPin.equals(confirmPin)) {
+            JOptionPane.showMessageDialog(null, "New PIN and Confirm PIN do not match");
+            return;
+        }
+        if (newPin.equals(pinnumber)) {
+            JOptionPane.showMessageDialog(null, "New PIN cannot be the same as your current PIN");
+            return;
+        }
+
+        try {
+            conn connection = new conn();
+            connection.c.setAutoCommit(false);
+            try {
+                updatePin(connection, "UPDATE login SET pin = ? WHERE pin = ?", newPin);
+                updatePin(connection, "UPDATE signupThree SET pinnumber = ? WHERE pinnumber = ?", newPin);
+                updatePin(connection, "UPDATE bank SET pin = ? WHERE pin = ?", newPin);
+                connection.c.commit();
+            } catch (Exception e) {
+                connection.c.rollback();
+                throw e;
+            } finally {
+                connection.c.setAutoCommit(true);
+            }
+            JOptionPane.showMessageDialog(null, "PIN changed successfully");
+            setVisible(false);
+            new Transactions(newPin).setVisible(true);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Unable to change PIN. Please try again.");
+        }
+    }
+
+    private void updatePin(conn connection, String query, String newPin) throws Exception {
+        PreparedStatement statement = connection.c.prepareStatement(query);
+        statement.setString(1, newPin);
+        statement.setString(2, pinnumber);
+        statement.executeUpdate();
+        statement.close();
     }
 
     public static void main(String[] args) {
