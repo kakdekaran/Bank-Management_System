@@ -192,7 +192,7 @@ public class SignupThree extends JFrame implements ActionListener{
 			}
 			
 			try {
-				if (accountType.equals("")){
+				if (accountType == null){
 					JOptionPane.showMessageDialog(null, "Account Type Required");
 				} else{
 					conn Con = new conn();
@@ -204,7 +204,7 @@ public class SignupThree extends JFrame implements ActionListener{
 					JOptionPane.showMessageDialog(null, "Card Number: " + cardnumber + "\n Pin: " + pinnumber);
 					
 					setVisible(false);
-					new Deposit(pinnumber).setVisible(false);
+					new Login().setVisible(true);
 				}
 			} catch (Exception e){
 				System.out.println(e);
