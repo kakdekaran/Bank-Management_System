@@ -1,0 +1,1 @@
+{"configurations":[{"classPaths":["$Auto","src","lib/mysql-connector-java-8.0.28.jar","lib/jcalendar-tz-1.3.3-4.jar"],"mainClass":"bank.management.system.Login","name":"Launch Login","request":"launch","type":"java"}],"version":"0.2.0"}
