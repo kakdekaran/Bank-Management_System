@@ -7,9 +7,11 @@ number and PIN, and perform everyday banking transactions from a simple GUI.
 ## Features
 
 - Multi-step account opening (personal details, additional details, account setup)
+  with account-type validation; a successful signup returns to the login screen
 - Card number and PIN based login
-- Cash deposit
-- Cash withdrawal
+- Cash deposit with positive whole-number amount validation
+- Cash withdrawal with amount validation and an insufficient-balance check,
+  so an account cannot be overdrawn
 - Fast Cash withdrawal with fixed amounts and balance check
 - Balance enquiry
 - Mini statement showing the last five transactions
@@ -69,8 +71,11 @@ src/
    GitHub. Alternatively, set the `DB_URL`, `DB_USER` and `DB_PASSWORD`
    environment variables.
 5. Run `Login.java` (main class `bank.management.system.Login`) from the
-   project root to start the application. The GUI images in `src/icons` are
-   loaded automatically; no manual copying is needed.
+   project root to start the application. In VS Code, the committed
+   `.vscode/launch.json` already puts `src` and both `lib` JARs on the run
+   classpath, so the Run button works once the JARs and `config.properties`
+   are in place. The GUI images in `src/icons` are loaded automatically; no
+   manual copying is needed.
 
 ## Author
 
