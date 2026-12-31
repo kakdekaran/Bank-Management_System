@@ -8,6 +8,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class withdrawl extends JFrame implements ActionListener{
     JTextField amount;
@@ -56,17 +58,21 @@ public class withdrawl extends JFrame implements ActionListener{
 
     public void actionPerformed(ActionEvent ae){
         if(ae.getSource() == withdraw){
-            String number = amount.getText();
+            String number = amount.getText().trim();
             Date date = new Date();
             if (number.equals("")){
                 JOptionPane.showMessageDialog(null, "Please Enter the amount you want to Withdraw");
+            } else if (!isValidAmount(number)){
+                JOptionPane.showMessageDialog(null, "Please enter a valid amount greater than zero");
+            } else if (Integer.parseInt(number) > calculateBalance()){
+                JOptionPane.showMessageDialog(null, "Insufficient balance");
             } else {
                 try{
                 conn Con = new conn();
                 String query = "insert into bank values('"+pinnumber+"', + '"+date+"', 'Debited', '"+number+"')";
                 Con.s.executeUpdate(query);
                 JOptionPane.showMessageDialog(null, "Rs " + number +" Debited Succesfully");
-                setVisible(true);
+                setVisible(false);
                 new Transactions(pinnumber).setVisible(true);
                 } catch (Exception e){
                     System.out.println(e);
@@ -77,6 +83,40 @@ public class withdrawl extends JFrame implements ActionListener{
         }
 
     }
+
+    private boolean isValidAmount(String number){
+        try{
+            return Integer.parseInt(number) > 0;
+        } catch (NumberFormatException e){
+            return false;
+        }
+    }
+
+    private int calculateBalance(){
+        int balance = 0;
+        String query = "SELECT type, amount FROM bank WHERE pin = ?";
+        try{
+            conn connection = new conn();
+            PreparedStatement statement = connection.c.prepareStatement(query);
+            statement.setString(1, pinnumber);
+            ResultSet resultSet = statement.executeQuery();
+            while (resultSet.next()){
+                String type = resultSet.getString("type");
+                int transactionAmount = Integer.parseInt(resultSet.getString("amount"));
+                if ("Deposited".equals(type)){
+                    balance += transactionAmount;
+                } else if ("Debited".equals(type)){
+                    balance -= transactionAmount;
+                }
+            }
+            resultSet.close();
+            statement.close();
+        } catch (Exception e){
+            System.out.println(e);
+        }
+        return balance;
+    }
+
     public static void main(String[] args) {
         new withdrawl("");
     }

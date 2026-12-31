@@ -56,17 +56,19 @@ public class Deposit extends JFrame implements ActionListener{
 
     public void actionPerformed(ActionEvent ae){
         if(ae.getSource() == deposit){
-            String number = amount.getText();
+            String number = amount.getText().trim();
             Date date = new Date();
             if (number.equals("")){
                 JOptionPane.showMessageDialog(null, "Please Enter the amount you want to deposit");
+            } else if (!isValidAmount(number)){
+                JOptionPane.showMessageDialog(null, "Please enter a valid amount greater than zero");
             } else {
                 try{
                 conn Con = new conn();
                 String query = "insert into bank values('"+pinnumber+"', + '"+date+"', 'Deposited', '"+number+"')";
                 Con.s.executeUpdate(query);
                 JOptionPane.showMessageDialog(null, "Rs " + number +" Deposited Succesfully");
-                setVisible(true);
+                setVisible(false);
                 new Transactions(pinnumber).setVisible(true);
                 } catch (Exception e){
                     System.out.println(e);
@@ -77,6 +79,15 @@ public class Deposit extends JFrame implements ActionListener{
         }
 
     }
+
+    private boolean isValidAmount(String number){
+        try{
+            return Integer.parseInt(number) > 0;
+        } catch (NumberFormatException e){
+            return false;
+        }
+    }
+
     public static void main(String[] args) {
         new Deposit("");
     }
