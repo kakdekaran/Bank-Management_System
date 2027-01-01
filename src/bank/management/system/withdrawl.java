@@ -69,8 +69,14 @@ public class withdrawl extends JFrame implements ActionListener{
             } else {
                 try{
                 conn Con = new conn();
-                String query = "insert into bank values('"+pinnumber+"', + '"+date+"', 'Debited', '"+number+"')";
-                Con.s.executeUpdate(query);
+                String query = "insert into bank values(?, ?, ?, ?)";
+                PreparedStatement statement = Con.c.prepareStatement(query);
+                statement.setString(1, pinnumber);
+                statement.setString(2, date.toString());
+                statement.setString(3, "Debited");
+                statement.setString(4, number);
+                statement.executeUpdate();
+                statement.close();
                 JOptionPane.showMessageDialog(null, "Rs " + number +" Debited Succesfully");
                 setVisible(false);
                 new Transactions(pinnumber).setVisible(true);
