@@ -84,9 +84,12 @@ public class Login extends JFrame implements ActionListener{
 			conn Con = new conn();
 			String cardnumber = cardTextField.getText();
 			String pinnumber = pinTextField.getText();
-			String query = "select * from login where cardnumber = '"+cardnumber+"' and pin = '"+pinnumber+"'";
+			String query = "select * from login where cardnumber = ? and pin = ?";
 			try{
-				ResultSet rs = Con.s.executeQuery(query);
+				PreparedStatement statement = Con.c.prepareStatement(query);
+				statement.setString(1, cardnumber);
+				statement.setString(2, pinnumber);
+				ResultSet rs = statement.executeQuery();
 				if (rs.next()){
 					setVisible(false);
 					new Transactions(pinnumber).setVisible(true);
