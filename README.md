@@ -9,6 +9,9 @@ number and PIN, and perform everyday banking transactions from a simple GUI.
 - Multi-step account opening (personal details, additional details, account setup)
   with account-type validation; a successful signup returns to the login screen
 - Card number and PIN based login
+- All database queries use `PreparedStatement` with bound parameters
+  (login, signup, deposit and withdrawal), so user input is never joined
+  into SQL text and SQL injection through the forms is blocked
 - Cash deposit with positive whole-number amount validation
 - Cash withdrawal with amount validation and an insufficient-balance check,
   so an account cannot be overdrawn

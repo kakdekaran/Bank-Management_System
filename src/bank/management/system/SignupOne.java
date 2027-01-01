@@ -6,6 +6,7 @@ import java.util.*;
 import javax.swing.*;
 import com.toedter.calendar.JDateChooser;
 import java.awt.event.*;
+import java.sql.PreparedStatement;
 
 public class SignupOne extends JFrame implements ActionListener {
 
@@ -195,8 +196,20 @@ public class SignupOne extends JFrame implements ActionListener {
 				JOptionPane.showMessageDialog(null, "Name is Required");
 			}else {
 				conn c = new conn();
-				String query = "insert into signup values('"+formno+"', '"+name+"', '"+fname+"', '"+dob+"', '"+gender+"', '"+email+"', '"+marital+"','"+address+"', '"+city+"', '"+state+"')";
-				c.s.executeUpdate(query);
+				String query = "insert into signup values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				PreparedStatement statement = c.c.prepareStatement(query);
+				statement.setString(1, formno);
+				statement.setString(2, name);
+				statement.setString(3, fname);
+				statement.setString(4, dob);
+				statement.setString(5, gender);
+				statement.setString(6, email);
+				statement.setString(7, marital);
+				statement.setString(8, address);
+				statement.setString(9, city);
+				statement.setString(10, state);
+				statement.executeUpdate();
+				statement.close();
 				
 				setVisible(false);
 				new SignupTwo(formno).setVisible(true);

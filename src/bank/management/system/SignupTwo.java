@@ -6,6 +6,7 @@ import java.util.*;
 import javax.swing.*;
 import com.toedter.calendar.JDateChooser;
 import java.awt.event.*;
+import java.sql.PreparedStatement;
 
 public class SignupTwo extends JFrame implements ActionListener {
 
@@ -181,13 +182,19 @@ public class SignupTwo extends JFrame implements ActionListener {
 			}else {
 				conn c = new conn();
 				
-				String query =
-						"INSERT INTO signuptwo(formno,religion,education,category,income,occupation,pan,aadhar,citizen) " +
-						"VALUES('" + formno + "','" + sreligion + "','" + seducation + "','" +
-						scategory + "','" + sincome + "','" + soccupation + "','" +
-						pan + "','" + aadhar + "','" + Seniorcitizen + "')";
-				System.out.println("Form No Received = " + formno);
-				c.s.executeUpdate(query);
+				String query = "INSERT INTO signuptwo(formno,religion,education,category,income,occupation,pan,aadhar,citizen) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+				PreparedStatement statement = c.c.prepareStatement(query);
+				statement.setString(1, formno);
+				statement.setString(2, sreligion);
+				statement.setString(3, seducation);
+				statement.setString(4, scategory);
+				statement.setString(5, sincome);
+				statement.setString(6, soccupation);
+				statement.setString(7, pan);
+				statement.setString(8, aadhar);
+				statement.setString(9, Seniorcitizen);
+				statement.executeUpdate();
+				statement.close();
 				
 				setVisible(false);
 				new SignupThree(formno).setVisible(true);

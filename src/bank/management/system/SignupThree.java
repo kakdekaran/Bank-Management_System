@@ -3,6 +3,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
+import java.sql.PreparedStatement;
 
 public class SignupThree extends JFrame implements ActionListener{
 	
@@ -196,11 +197,22 @@ public class SignupThree extends JFrame implements ActionListener{
 					JOptionPane.showMessageDialog(null, "Account Type Required");
 				} else{
 					conn Con = new conn();
-					String query1 = "insert into signupThree values('"+formno+"', '"+accountType+"', '"+cardnumber+"', '"+pinnumber+"', '"+facility+"')";
-					String query2 = "insert into login values('"+formno+"', '"+cardnumber+"', '"+pinnumber+"')";
-
-					Con.s.executeUpdate(query1);
-					Con.s.executeUpdate(query2);
+					String query1 = "insert into signupThree values(?, ?, ?, ?, ?)";
+					PreparedStatement statement1 = Con.c.prepareStatement(query1);
+					statement1.setString(1, formno);
+					statement1.setString(2, accountType);
+					statement1.setString(3, cardnumber);
+					statement1.setString(4, pinnumber);
+					statement1.setString(5, facility);
+					statement1.executeUpdate();
+					statement1.close();
+					String query2 = "insert into login values(?, ?, ?)";
+					PreparedStatement statement2 = Con.c.prepareStatement(query2);
+					statement2.setString(1, formno);
+					statement2.setString(2, cardnumber);
+					statement2.setString(3, pinnumber);
+					statement2.executeUpdate();
+					statement2.close();
 					JOptionPane.showMessageDialog(null, "Card Number: " + cardnumber + "\n Pin: " + pinnumber);
 					
 					setVisible(false);
