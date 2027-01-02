@@ -46,9 +46,14 @@ src/
 │   ├── BalanceEnquiry.java # Balance enquiry screen
 │   ├── MiniStatement.java  # Mini statement screen
 │   ├── PinChange.java      # PIN change screen
+│   ├── BankService.java    # Amount validation and balance calculation logic
 │   ├── Icons.java          # Loads GUI images from the classpath or src/icons
 │   └── conn.java           # Database connection helper
 └── icons/                  # Images used by the GUI
+
+test/
+└── bank/management/system/
+    └── BankServiceTest.java # JUnit 5 tests for BankService
 ```
 
 ## How to Run
@@ -79,6 +84,27 @@ src/
    classpath, so the Run button works once the JARs and `config.properties`
    are in place. The GUI images in `src/icons` are loaded automatically; no
    manual copying is needed.
+
+## Testing
+
+Amount validation and balance calculation live in `BankService`, a small
+class with no GUI or database code, so they can be unit tested directly.
+`BankServiceTest` (JUnit 5) covers valid and invalid amounts, deposit and
+debit balance updates, and the insufficient-balance check. The deposit,
+withdrawal, Fast Cash and balance enquiry screens all call `BankService`,
+so the tested logic is the same logic the application runs.
+
+To run the tests, put the JUnit Platform Console Standalone JAR
+(`org.junit.platform:junit-platform-console-standalone:1.10.2` on Maven
+Central) in `lib` next to the other JARs, then compile and run from the
+project root:
+
+```bash
+javac -cp "lib/*" -d out $(find src test -name "*.java")
+java -jar lib/junit-platform-console-standalone-1.10.2.jar --class-path out --select-class bank.management.system.BankServiceTest --fail-if-no-tests
+```
+
+No database is needed for the tests.
 
 ## Author
 
