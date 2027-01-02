@@ -71,11 +71,7 @@ public class FastCash extends JFrame implements ActionListener {
             while (resultSet.next()) {
                 String type = resultSet.getString("type");
                 int amount = Integer.parseInt(resultSet.getString("amount"));
-                if ("Deposited".equals(type)) {
-                    balance += amount;
-                } else if ("Debited".equals(type)) {
-                    balance -= amount;
-                }
+                balance = BankService.balanceAfter(balance, type, amount);
             }
             resultSet.close();
             statement.close();
@@ -87,7 +83,7 @@ public class FastCash extends JFrame implements ActionListener {
     }
 
     private void withdrawAmount(int amount) {
-        if (amount > calculateBalance()) {
+        if (!BankService.hasSufficientBalance(calculateBalance(), amount)) {
             JOptionPane.showMessageDialog(null, "Insufficient balance");
             return;
         }

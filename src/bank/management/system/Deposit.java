@@ -61,7 +61,7 @@ public class Deposit extends JFrame implements ActionListener{
             Date date = new Date();
             if (number.equals("")){
                 JOptionPane.showMessageDialog(null, "Please Enter the amount you want to deposit");
-            } else if (!isValidAmount(number)){
+            } else if (!BankService.isValidAmount(number)){
                 JOptionPane.showMessageDialog(null, "Please enter a valid amount greater than zero");
             } else {
                 try{
@@ -87,13 +87,6 @@ public class Deposit extends JFrame implements ActionListener{
 
     }
 
-    private boolean isValidAmount(String number){
-        try{
-            return Integer.parseInt(number) > 0;
-        } catch (NumberFormatException e){
-            return false;
-        }
-    }
 
     public static void main(String[] args) {
         new Deposit("");

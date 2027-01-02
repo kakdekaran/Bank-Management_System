@@ -64,11 +64,7 @@ public class BalanceEnquiry extends JFrame implements ActionListener {
             while (resultSet.next()) {
                 String type = resultSet.getString("type");
                 int amount = Integer.parseInt(resultSet.getString("amount"));
-                if ("Deposited".equals(type)) {
-                    balance += amount;
-                } else if ("Debited".equals(type)) {
-                    balance -= amount;
-                }
+                balance = BankService.balanceAfter(balance, type, amount);
             }
             resultSet.close();
             statement.close();

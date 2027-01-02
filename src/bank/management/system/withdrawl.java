@@ -62,9 +62,9 @@ public class withdrawl extends JFrame implements ActionListener{
             Date date = new Date();
             if (number.equals("")){
                 JOptionPane.showMessageDialog(null, "Please Enter the amount you want to Withdraw");
-            } else if (!isValidAmount(number)){
+            } else if (!BankService.isValidAmount(number)){
                 JOptionPane.showMessageDialog(null, "Please enter a valid amount greater than zero");
-            } else if (Integer.parseInt(number) > calculateBalance()){
+            } else if (!BankService.hasSufficientBalance(calculateBalance(), Integer.parseInt(number))){
                 JOptionPane.showMessageDialog(null, "Insufficient balance");
             } else {
                 try{
@@ -90,13 +90,6 @@ public class withdrawl extends JFrame implements ActionListener{
 
     }
 
-    private boolean isValidAmount(String number){
-        try{
-            return Integer.parseInt(number) > 0;
-        } catch (NumberFormatException e){
-            return false;
-        }
-    }
 
     private int calculateBalance(){
         int balance = 0;
@@ -109,11 +102,7 @@ public class withdrawl extends JFrame implements ActionListener{
             while (resultSet.next()){
                 String type = resultSet.getString("type");
                 int transactionAmount = Integer.parseInt(resultSet.getString("amount"));
-                if ("Deposited".equals(type)){
-                    balance += transactionAmount;
-                } else if ("Debited".equals(type)){
-                    balance -= transactionAmount;
-                }
+                balance = BankService.balanceAfter(balance, type, transactionAmount);
             }
             resultSet.close();
             statement.close();
